@@ -10,6 +10,12 @@ Native Linux daemon and CLI controller for the **TRYX Panorama** AIO liquid cool
 - **Full Customization:** Live screen brightness, hex text color, raindrops overlay intensity, customizable on-screen stats, and Smart Mode / Fixed Mode pump & fan curves.
 - **Multi-Shell Support:** Works in `bash`, `zsh`, and `fish` with automatic tab-completions.
 
+## Dependencies
+Install these packages before running `./install.sh`:
+- **Arch / CachyOS:** `sudo pacman -S python python-pyserial ffmpeg android-tools`
+- **Debian / Ubuntu:** `sudo apt install python3 python3-serial ffmpeg adb`
+- **Fedora:** `sudo dnf install python3 python3-pyserial ffmpeg android-tools`
+
 ## Install
 ```bash
 git clone https://github.com/vamperie/TRYX-Panorama-Linux-controller.git
@@ -31,9 +37,3 @@ cd TRYX-Panorama-Linux-controller && ./install.sh
 ```bash
 ./uninstall.sh
 ```
-## Dependencies
-Install these packages before running `./install.sh`:
-- **Arch / CachyOS:** `sudo pacman -S python python-pyserial ffmpeg android-tools`
-- **Debian / Ubuntu:** `sudo apt install python3 python3-serial ffmpeg adb`
-- **Fedora:** `sudo dnf install python3 python3-pyserial ffmpeg android-tools`
-
