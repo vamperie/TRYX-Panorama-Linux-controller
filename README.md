@@ -12,7 +12,7 @@ Native Linux daemon and CLI controller for the **TRYX Panorama** AIO liquid cool
 
 ## Install
 ```bash
-git clone https://github.com/vamperie/TRYX-Panorama-Linux-controller.git/vamperie/TRYX-Panorama-Linux-controller.git
+git clone https://github.com/vamperie/TRYX-Panorama-Linux-controller.git
 cd TRYX-Panorama-Linux-controller && ./install.sh
 ```
 
