@@ -163,8 +163,10 @@ def watch_media_folder():
             seen = json.load(f) if os.path.exists(WATCH_DB) else {}
     except Exception:
         seen = {}
-    changed = False
-    for entry in sorted(os.listdir(MEDIA_DIR)):
+    present = set(os.listdir(MEDIA_DIR))
+    changed = any(k not in present for k in seen)
+    seen = {k: v for k, v in seen.items() if k in present}
+    for entry in sorted(present):
         full = os.path.join(MEDIA_DIR, entry)
         if not os.path.isfile(full) or not entry.lower().endswith(MEDIA_EXTS):
             continue
