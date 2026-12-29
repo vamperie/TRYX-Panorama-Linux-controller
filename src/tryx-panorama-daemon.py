@@ -3,7 +3,7 @@ import glob, json, os, signal, subprocess, time, serial
 from tryx_common import (
     CFG_DIR, MEDIA_DIR, WATCH_DB, MEDIA_EXTS,
     detect_hardware, find_port, get_active, get_brightness,
-    load_settings, push_media, read_hwmon_temp
+    load_settings, push_media, read_hwmon_temp, sync_timezone
 )
 
 CPU_NAME, GPU_NAME = detect_hardware()
@@ -197,6 +197,7 @@ while True:
         with serial.Serial(port, 115200, timeout=1) as ser:
             ser.dtr = True; ser.rts = True
             time.sleep(0.1)
+            sync_timezone()
             ser.write(pkt("conn", "", seq=0, ack=-1))
             time.sleep(0.2)
             seq = 1; ack = 1; reload_cfg = True

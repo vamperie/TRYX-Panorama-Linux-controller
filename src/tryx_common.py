@@ -136,3 +136,19 @@ def push_media(inp, max_sec=None, replace=False, custom_name=None, reload=True):
     finally:
         if os.path.exists(tmp_gif):
             os.remove(tmp_gif)
+
+def sync_timezone():
+    tz = ""
+    try:
+        if os.path.islink("/etc/localtime"):
+            target = os.path.realpath("/etc/localtime")
+            if "/zoneinfo/" in target:
+                tz = target.split("/zoneinfo/", 1)[1]
+        if not tz and os.path.exists("/etc/timezone"):
+            with open("/etc/timezone") as f:
+                tz = f.read().strip()
+    except Exception:
+        pass
+    if tz:
+        subprocess.run(["adb", "shell", "setprop", "persist.sys.timezone", tz], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["adb", "shell", "service", "call", "alarm", "3", "s16", tz], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
